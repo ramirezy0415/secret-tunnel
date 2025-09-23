@@ -33,7 +33,6 @@ export function AuthProvider({ children }) {
       // Set token and store token for duration
       setToken(token);
       localStorage.setItem("Token", token);
-      console.log(token);
       // Return successful
       return { success, message };
     } catch (error) {
@@ -42,7 +41,7 @@ export function AuthProvider({ children }) {
     }
   }
 
-  async function authenticate({ token }) {
+  async function authenticate(token) {
     /**
      * {
      *        "success": true,
@@ -56,20 +55,22 @@ export function AuthProvider({ children }) {
     try {
       const response = await fetch(`${API}/authenticate`, {
         method: "GET",
-        header: {
+        headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
       });
+      if (!response.ok) {
+        throw new Error(`Authentication Failed: ${response.status}`);
+      }
       const result = await response.json();
-      console.log(result);
-      setLocation("TUNNEL");
+      return result;
     } catch (error) {
       console.error(error);
     }
   }
 
-  const value = { token, signup, location, authenticate };
+  const value = { token, signup, location, authenticate, setLocation };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

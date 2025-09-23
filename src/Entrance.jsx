@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 /** Users can enter their name to receive a token from the API. */
-export default function Entrance({ signup }) {
+export default function Entrance({ signup, setLocation }) {
   const [username, setUsername] = useState("");
 
   const handleUsernameChange = (event) => {
@@ -11,6 +11,7 @@ export default function Entrance({ signup }) {
   const handleSubmit = async (event) => {
     event.preventDefault();
     await signup(username);
+    setLocation("TABLET");
   };
 
   return (
