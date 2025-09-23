@@ -1,6 +1,10 @@
 /** Button that attempts to use the token in context when clicked */
-export default function Tablet() {
+export default function Tablet({ authenticate, token }) {
   // TODO: call authenticate when form is submitted
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    await authenticate(token);
+  };
 
   return (
     <section>
@@ -16,8 +20,8 @@ export default function Tablet() {
       <p>
         It holds out a rectangular stone tablet carved with an intricate design.
       </p>
-      <form>
-        <button>Place your palm upon the tablet.</button>
+      <form onClick={handleSubmit}>
+        <button type="submit">Place your palm upon the tablet.</button>
       </form>
     </section>
   );

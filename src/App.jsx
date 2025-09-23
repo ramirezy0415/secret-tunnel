@@ -5,9 +5,10 @@ import Tablet from "./Tablet";
 import Tunnel from "./Tunnel";
 
 export default function App() {
-  const { location } = useAuth();
+  const { signup, location, authenticate, token } = useAuth();
 
-  if (location === "GATE") return <Entrance />;
-  if (location === "TABLET") return <Tablet />;
+  if (location === "GATE") return <Entrance signup={signup} />;
+  if (location === "TABLET")
+    return <Tablet authenticate={authenticate} token={token} />;
   return <Tunnel />;
 }

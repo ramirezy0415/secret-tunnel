@@ -1,6 +1,17 @@
+import { useState } from "react";
+
 /** Users can enter their name to receive a token from the API. */
-export default function Entrance() {
-  // TODO: call signup when form is submitted
+export default function Entrance({ signup }) {
+  const [username, setUsername] = useState("");
+
+  const handleUsernameChange = (event) => {
+    setUsername(event.target.value);
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    await signup(username);
+  };
 
   return (
     <>
@@ -15,12 +26,12 @@ export default function Entrance() {
         fixed on you. The one on the left opens its mouth, and with a deep,
         rumbling voice, it asks, "Who approaches? Speak your name."
       </p>
-      <form>
+      <form onSubmit={handleSubmit}>
         <label>
           Name
-          <input name="name" />
+          <input name="name" onChange={handleUsernameChange} />
         </label>
-        <button>Respond</button>
+        <button type="submit">Respond</button>
       </form>
     </>
   );
