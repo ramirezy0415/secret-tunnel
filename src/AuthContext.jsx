@@ -60,11 +60,12 @@ export function AuthProvider({ children }) {
           Authorization: `Bearer ${token}`,
         },
       });
+      // If authentication failed
       if (!response.ok) {
         throw new Error(`Authentication Failed: ${response.status}`);
       }
-      const result = await response.json();
-      return result;
+      const { success, message } = await response.json();
+      return { success, message };
     } catch (error) {
       console.error(error);
     }

@@ -1,7 +1,7 @@
 /** Button that attempts to use the token in context when clicked */
 export default function Tablet({ authenticate, token, setLocation }) {
-  // TODO: call authenticate when form is submitted
   const handleSubmit = async (event) => {
+    // Once authentication was complete, set location to TUNNEL
     event.preventDefault();
     await authenticate(token);
     setLocation("TUNNEL");
